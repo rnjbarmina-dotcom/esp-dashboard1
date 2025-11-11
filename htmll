@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP Dashboard</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
+body { font-family: Arial, sans-serif; background:#222; color:#fff; text-align:center; }
+h1 { color:#0ff; }
+.card { display:inline-block; background: rgba(255,255,255,0.1); padding:20px; margin:10px; border-radius:10px; min-width:120px; }
+</style>
+</head>
+<body>
+<h1>ESP Sensor Dashboard</h1>
+<div class="card">Temp: <span id="temp">--</span> °C</div>
+<div class="card">Hum: <span id="hum">--</span> %</div>
+<div class="card">Pres: <span id="pres">--</span> hPa</div>
+<div class="card">Lux: <span id="lux">--</span> lx</div>
+<div class="card">Dust: <span id="dust">--</span> µg/m³</div>
+
+<script>
+const firebaseConfig = {
+  databaseURL: "https://your-project-id-default-rtdb.firebaseio.com/"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+function updateData() {
+  db.ref("/").on("value", snapshot => {
+    const data = snapshot.val();
+    document.getElementById("temp").innerText = data.temp || "--";
+    document.getElementById("hum").innerText  = data.hum || "--";
+    document.getElementById("pres").innerText = data.pres || "--";
+    document.getElementById("lux").innerText  = data.lux || "--";
+    document.getElementById("dust").innerText = data.dust || "--";
+  });
+}
+updateData();
+</script>
+</body>
+</html>
